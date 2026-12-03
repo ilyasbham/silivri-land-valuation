@@ -1,0 +1,26 @@
+{
+ "RandomForest": {
+  "max_depth": 10,
+  "max_features": 0.30928547281190655,
+  "min_samples_leaf": 1,
+  "n_estimators": 515
+ },
+ "XGBoost": {
+  "colsample_bytree": 0.5610439773503366,
+  "learning_rate": 0.04542844106925476,
+  "max_depth": 2,
+  "min_child_weight": 1,
+  "n_estimators": 526,
+  "reg_lambda": 5.452660189409568,
+  "subsample": 0.6002081507981263
+ },
+ "LightGBM": {
+  "colsample_bytree": 0.9534142207728771,
+  "learning_rate": 0.03742503757487974,
+  "min_child_samples": 29,
+  "n_estimators": 265,
+  "num_leaves": 16,
+  "reg_lambda": 11.964981600016369,
+  "subsample": 0.6027808522124762
+ }
+}

@@ -1,0 +1,11 @@
+{
+  "title": "A GIS and ML-Based Land Parcel Valuation System for Decision Support (Silivri, Istanbul)",
+  "description": "CME434 Geographic Information Systems, Karabük University. Supervisor: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab",
+  "upload_type": "software",
+  "creators": [
+    {"name": "Zin Ko Ko Latt", "affiliation": "Karabük University"},
+    {"name": "Theint Chue San", "affiliation": "Karabük University"}
+  ],
+  "keywords": ["land valuation", "GIS", "machine learning", "SHAP", "Silivri"],
+  "license": "MIT"
+}
