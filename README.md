@@ -23,7 +23,7 @@ upload + retrain, download). The backend is standalone: features come from raste
 | 2b OSM vectors (once) | `python scripts/02_osm_download.py` | `data/vectors/*.gpkg` |
 | 3 Dataset | `python scripts/03_build_dataset.py` | `data/public/regression_dataset.csv`, `value_points.gpkg`, `data_dictionary.md` |
 | 4 Spatial autocorrelation | `python scripts/04_spatial_stats.py` | Moran's I, LISA map |
-| 5 Models | `python scripts/05_train_models.py` | comparison table, SHAP, `models/model_v001.joblib` |
+| 5 Models | `python scripts/05_train_models.py` | comparison table, SHAP, `models/model_v002.joblib` |
 | 6 Value map | `python scripts/06_predict_grid.py [--res 30]` | GeoTIFFs + heat map |
 | App | `streamlit run app/app.py` | web GIS |
 
@@ -31,7 +31,7 @@ Tests: `pytest -q`.
 
 ## Data protection
 `data/private/` is git-ignored (raw listings, URLs, ilan_no). Only coordinates, price, m², imar and date are published.
-Keep URLs / ilan_no in the private report appendix. Listings were collected on <DATE(S)>.
+Keep URLs / ilan_no in the private report appendix. Listing dates span 2026-06-01 to 2026-12-01.
 
 ## Current results (all 23 features: parcel + coordinates + GEE + OSM, OSM downloaded 2026-12-03)
 Moran's I of ln(TL/m²) = 0.5236 (k=8, z=21.21, p=0.001) → strong spatial clustering.
