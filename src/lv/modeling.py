@@ -4,7 +4,6 @@ import json
 import warnings
 
 import joblib
-import lightgbm as lgb
 import numpy as np
 import pandas as pd
 import sklearn
@@ -32,6 +31,8 @@ def new_model(name, **params):
         base.update(params)
         return xgb.XGBRegressor(**base)
     if name == "LightGBM":
+        import lightgbm as lgb
+
         base = dict(n_estimators=400, learning_rate=0.05, num_leaves=15, min_child_samples=10, subsample=0.8,
                     subsample_freq=1, colsample_bytree=0.8, n_jobs=1, random_state=C.SEED, verbose=-1)
         base.update(params)
