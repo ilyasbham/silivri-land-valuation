@@ -1,6 +1,6 @@
 # A GIS and ML-Based Land Parcel Valuation System for Decision Support (Silivri, İstanbul)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)  <!-- TODO: add real DOI -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25332502.svg)](https://doi.org/10.5281/zenodo.25332502)
 
 **Course:** CME434 Geographic Information Systems, Karabük University
 **Group:** Zin Ko Ko Latt (2210205513), Theint Chue San (2210205535)
