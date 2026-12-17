@@ -1,7 +1,7 @@
 numpy
 pandas
 scipy
-scikit-learn>=1.4
+scikit-learn==1.9.1
 xgboost
 lightgbm
 shap

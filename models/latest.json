@@ -10,5 +10,37 @@
     "MAE_TL_m2": 2194.905286285434,
     "R2_log": 0.6879617136109837,
     "RMSE_log": 0.5104714525815571
-  }
+  },
+  "params": {
+    "max_depth": 10,
+    "max_features": 0.30928547281190655,
+    "min_samples_leaf": 1,
+    "n_estimators": 515
+  },
+  "features": [
+    "log_m2",
+    "imar_tarla",
+    "imar_konut",
+    "imar_ticari_sanayi",
+    "imar_diger",
+    "x",
+    "y",
+    "dist_centre",
+    "dist_main_road",
+    "dist_transit",
+    "dist_school",
+    "dist_hospital",
+    "dist_park",
+    "dist_coast",
+    "dist_water",
+    "ndvi",
+    "ndbi",
+    "mndwi",
+    "viirs_ntl",
+    "elevation",
+    "slope",
+    "builtup_share",
+    "builtup_change"
+  ],
+  "sklearn_version": "1.9.1"
 }

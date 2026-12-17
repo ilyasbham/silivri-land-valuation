@@ -5,7 +5,7 @@
 **Course:** CME434 Geographic Information Systems, Karabük University
 **Group:** Zin Ko Ko Latt (2210205513), Theint Chue San (2210205535)
 **Supervisor:** Dr. Öğr. Üyesi Sohaib K. M. Abujayyab
-**Hosted system:** <HOSTED URL>  <!-- TODO -->
+**Hosted system:** https://silivri-land-valuation-m8pg6gidsakcxnk2d7fohp.streamlit.app/
 
 > Results are guidance only and are not an official appraisal by a licensed valuation expert.
 

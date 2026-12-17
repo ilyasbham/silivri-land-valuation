@@ -1,14 +1,17 @@
 """Model training, spatial block cross-validation, tuning, bundles and prediction."""
 import datetime as dt
 import json
+import warnings
 
 import joblib
 import lightgbm as lgb
 import numpy as np
 import pandas as pd
+import sklearn
 import xgboost as xgb
 from scipy.stats import loguniform, randint, uniform
 from sklearn.ensemble import RandomForestRegressor
+from sklearn.exceptions import InconsistentVersionWarning
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import GroupKFold, RandomizedSearchCV
 
@@ -141,13 +144,34 @@ def save_bundle(b):
     joblib.dump(b, path)
     (C.MODELS / "latest.json").write_text(json.dumps(
         {"file": path.name, "version": b["version"], "trained_at": b["trained_at"], "name": b["name"],
-         "n_train": b["n_train"], "cv_metrics": b["cv_metrics"]}, indent=2))
+         "n_train": b["n_train"], "cv_metrics": b["cv_metrics"], "params": b["params"],
+         "features": b["features"], "sklearn_version": sklearn.__version__}, indent=2))
     return path
+
+
+def _rebuild_from_metadata(info):
+    df = pd.read_csv(C.PUBLIC / "regression_dataset.csv")
+    params = info.get("params")
+    if params is None:
+        bp_path = C.OUTPUTS / "best_params.json"
+        if bp_path.exists():
+            params = json.loads(bp_path.read_text()).get(info["name"], {})
+        else:
+            params = {}
+    b = fit_bundle(df, info["name"], params, feats=info.get("features"))
+    b["version"] = info["version"]
+    b["trained_at"] = info["trained_at"]
+    return b
 
 
 def load_latest():
     info = json.loads((C.MODELS / "latest.json").read_text())
-    return joblib.load(C.MODELS / info["file"])
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", InconsistentVersionWarning)
+            return joblib.load(C.MODELS / info["file"])
+    except (InconsistentVersionWarning, TypeError, ValueError, AttributeError, ModuleNotFoundError, OSError):
+        return _rebuild_from_metadata(info)
 
 
 def predict_matrix(b, Xdf):
